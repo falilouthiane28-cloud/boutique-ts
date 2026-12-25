@@ -9,35 +9,34 @@
   <body>
     <header class="entete">
       <h1>Mini-boutique</h1>
-      <p>panier <span id="compteur">0</span> </p>
+      <p>Panier : <span id="compteur">0</span></p>
     </header>
     <main class="page">
-      <section>
-        <div class ="filtres">
-          <input type= search id="recherche" placeholder="Rechercher un produit">
-          <select id= filtre-categorie>
-            <option value="">Toutes les catégories</option>
-            <option value="t-shirt">vetements</option>
-            <option value="pull">chaussures</option>
-            <option value="pantalon">accessoires</option>
-            <option value="maison">maison</option>
+      <section class="contenu">
+        <div class="filtres">
+          <input
+            type="search"
+            id="recherche"
+            placeholder="Rechercher un produit"
+          />
+          <select id="filtre-categorie">
+            <option value="toutes">Toutes les catégories</option>
+            <option value="vetements">Vêtements</option>
+            <option value="chaussures">Chaussures</option>
+            <option value="accessoires">Accessoires</option>
+            <option value="maison">Maison</option>
           </select>
-            <div id= "grille" class= "catalogues">
-              <aside class= "panier">
-                <h2>mon panier</h2>
-                <ul id="lignes-panier"></ul>
-                <p class="total">Total : <strong id="total">0
-F CFA</strong>l">0</span> €</p>
-
-         
-
+        </div>
+        <div class="grille">
+          <div id="catalogue" class="catalogue"></div>
+          <aside class="panier">
+            <h2>Mon panier</h2>
+            <ul id="lignes-panier"></ul>
+            <p class="total">Total : <strong id="total">0 F CFA</strong></p>
+          </aside>
         </div>
       </section>
-
     </main>
-
-
-    <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
