@@ -1,4 +1,5 @@
 import "./style.css";
+import { catalogue } from "./catalogue.ts";
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
   const element = document.querySelector<T>(selecteur);
@@ -22,4 +23,5 @@ console.log(
   compteur,
   champRecherche,
   filtreCategorie,
+  catalogue,
 );

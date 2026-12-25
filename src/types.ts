@@ -1,4 +1,8 @@
-export type Categorie = "t-shirt" | "pull" | "pantalon" | "maison";
+export type Categorie =
+  | "vetements"
+  | "chaussures"
+  | "accessoires"
+  | "maison";
 
 export type Produit = {
   readonly id: number;
