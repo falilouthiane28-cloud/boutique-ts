@@ -294,3 +294,129 @@ code {
     border-right-color: var(--border);
   }
 }
+
+.entete,
+.contenu {
+  max-width: 1126px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.entete h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.filtres {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.filtres input,
+.filtres select {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+
+.filtres input {
+  flex: 1;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+.catalogue {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.carte,
+.panier {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.carte h3,
+.carte p {
+  margin: 0;
+}
+
+.carte h3,
+.carte .prix,
+.panier h2 {
+  color: var(--text-h);
+}
+
+.carte .prix {
+  font-weight: 700;
+}
+
+.carte button,
+.panier button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font: inherit;
+}
+
+.carte button:disabled {
+  background: var(--border);
+  color: var(--text);
+  cursor: not-allowed;
+}
+
+.panier ul {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.panier .total {
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+@media (max-width: 800px) {
+  .grille {
+    grid-template-columns: 1fr;
+  }
+
+  .catalogue {
+    grid-template-columns: 1fr;
+  }
+
+  .filtres {
+    flex-direction: column;
+  }
+}
