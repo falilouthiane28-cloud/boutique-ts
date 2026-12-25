@@ -107,6 +107,7 @@ function afficherCatalogue(): void {
   if (produits.length === 0) {
     const message = document.createElement("p");
     message.className = "aucun-resultat";
+    message.setAttribute("role", "status");
     message.textContent = "Aucun produit ne correspond à votre recherche.";
     zoneCatalogue.replaceChildren(message);
     return;
