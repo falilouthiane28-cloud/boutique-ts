@@ -5,7 +5,7 @@ import {
   nombreArticles,
   retirerDuPanier,
   totalPanier,
-} from "./panier.ts";
+} from "./panier";
 import type { LignePanier, Produit } from "./types.ts";
 import { formatPrix } from "./outils.ts";
 
