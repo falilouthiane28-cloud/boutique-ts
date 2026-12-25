@@ -1,12 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>boutique-ts</title>
+    <title>Mini-boutique</title>
   </head>
   <body>
+    <header class="entete">
+      <h1>Mini-boutique</h1>
+      <p>panier <span id="compteur">0</span> </p>
+    </header>
+    <main class="page">
+      <section>
+        <div class ="filtres">
+          <input type= search id="recherche" placeholder="Rechercher un produit">
+          <select id= filtre-categorie>
+            <option value="">Toutes les catégories</option>
+            <option value="t-shirt">vetements</option>
+            <option value="pull">chaussures</option>
+            <option value="pantalon">accessoires</option>
+            <option value="maison">maison</option>
+          </select>
+            <div id= "grille" class= "catalogues">
+              <aside class= "panier">
+                <h2>mon panier</h2>
+                <ul id="lignes-panier"></ul>
+                <p class="total">Total : <strong id="total">0
+F CFA</strong>l">0</span> €</p>
+
+         
+
+        </div>
+      </section>
+
+    </main>
+
+
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
