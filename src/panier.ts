@@ -1,4 +1,9 @@
-import type { LignePanier, Produit } from "./types.ts";
+import type { LignePanier, Produit, Resume } from "./types.ts";
+
+export const CODE_PROMO = "TERANGA10";
+export const TAUX_REMISE = 0.1;
+export const SEUIL_LIVRAISON_GRATUITE = 30_000;
+export const FRAIS_LIVRAISON = 2_000;
 
 export function ajouterAuPanier(
   panier: LignePanier[],
@@ -38,6 +43,34 @@ export function totalPanier(panier: LignePanier[]): number {
   );
 }
 
+export function codeValide(code: string): boolean {
+  return code.trim().toUpperCase() === CODE_PROMO;
+}
+
+export function resumeCommande(
+  panier: LignePanier[],
+  code: string,
+): Resume {
+  const sousTotal = totalPanier(panier);
+  const remise = codeValide(code)
+    ? Math.round(sousTotal * TAUX_REMISE)
+    : 0;
+  const apresRemise = sousTotal - remise;
+  const livraison =
+    sousTotal === 0
+      ? 0
+      : apresRemise >= SEUIL_LIVRAISON_GRATUITE
+        ? 0
+        : FRAIS_LIVRAISON;
+
+  return {
+    sousTotal,
+    remise,
+    livraison,
+    total: apresRemise + livraison,
+  };
+}
+
 export function quantiteDans(
   panier: LignePanier[],
   idProduit: number,
@@ -45,6 +78,7 @@ export function quantiteDans(
   const ligne = panier.find((ligne) => ligne.produit.id === idProduit);
   return ligne?.quantite ?? 0;
 }
+
 export function changerQuantite(
   panier: LignePanier[],
   idProduit: number,
