@@ -12,7 +12,15 @@ import {
   TAUX_REMISE,
 } from "./panier";
 import type { LignePanier, Produit, Tri } from "./types.ts";
-import { estTri, formatPrix, trierProduits } from "./outils.ts";
+import {
+  estTri,
+  formatPrix,
+  panierVersTexte,
+  texteVersPanier,
+  trierProduits,
+} from "./outils.ts";
+
+const CLE_PANIER = "boutique-panier";
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
   const element = document.querySelector<T>(selecteur);
@@ -40,7 +48,10 @@ const formulaireCodePromo =
 const champCodePromo = trouver<HTMLInputElement>("#code-promo");
 const messageCodePromo = trouver<HTMLParagraphElement>("#message-code-promo");
 
-let panier: LignePanier[] = [];
+let panier: LignePanier[] = texteVersPanier(
+  localStorage.getItem(CLE_PANIER),
+  catalogue,
+);
 let tri: Tri = "aucun";
 let codePromo = "";
 
@@ -61,6 +72,7 @@ function produitsAffiches(): Produit[] {
 }
 
 function afficherPanier(): void {
+  localStorage.setItem(CLE_PANIER, panierVersTexte(panier));
   listePanier.replaceChildren(...panier.map(creerLignePanier));
   compteur.textContent = String(nombreArticles(panier));
   const panierEstVide = panier.length === 0;
