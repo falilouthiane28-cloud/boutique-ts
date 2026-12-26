@@ -8,8 +8,8 @@ import {
   totalPanier,
   changerQuantite,
 } from "./panier";
-import type { LignePanier, Produit } from "./types.ts";
-import { formatPrix } from "./outils.ts";
+import type { LignePanier, Produit, Tri } from "./types.ts";
+import { estTri, formatPrix, trierProduits } from "./outils.ts";
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
   const element = document.querySelector<T>(selecteur);
@@ -26,16 +26,18 @@ const compteur = trouver<HTMLSpanElement>("#compteur");
 const champRecherche = trouver<HTMLInputElement>("#recherche");
 const filtreCategorie =
   trouver<HTMLSelectElement>("#filtre-categorie");
+const selectTri = trouver<HTMLSelectElement>("#tri");
 const messagePanier = trouver<HTMLParagraphElement>("#message-panier-vide");
 const boutonViderPanier = trouver<HTMLButtonElement>("#vider-panier");  
 
 let panier: LignePanier[] = [];
+let tri: Tri = "aucun";
 
 function produitsAffiches(): Produit[] {
   const recherche = champRecherche.value.trim().toLowerCase();
   const categorie = filtreCategorie.value;
 
-  return catalogue.filter((produit) => {
+  const produitsFiltres = catalogue.filter((produit) => {
     const categorieCorrespond =
       categorie === "toutes" || produit.categorie === categorie;
     const nomCorrespond =
@@ -43,6 +45,8 @@ function produitsAffiches(): Produit[] {
       produit.nom.toLowerCase().includes(recherche);
     return categorieCorrespond && nomCorrespond;
   });
+
+  return trierProduits(produitsFiltres, tri);
 }
 
 function afficherPanier(): void {
@@ -185,6 +189,15 @@ function afficherCatalogue(): void {
 
 champRecherche.addEventListener("input", afficherCatalogue);
 filtreCategorie.addEventListener("change", afficherCatalogue);
+selectTri.addEventListener("change", () => {
+  const choix = selectTri.value;
+  if (!estTri(choix)) {
+    throw new Error(`Valeur de tri inconnue : ${choix}`);
+  }
+
+  tri = choix;
+  afficherCatalogue();
+});
 boutonViderPanier.addEventListener("click", () => {
   if (!confirm("Voulez-vous vraiment vider le panier ?")) {
     return;
