@@ -4,17 +4,13 @@ export function ajouterAuPanier(
   panier: LignePanier[],
   produit: Produit,
 ): LignePanier[] {
-  if (produit.stock === 0) {
+  if (quantiteDans(panier, produit.id) >= produit.stock) {
     return panier;
   }
 
   const ligneExistante = panier.find((ligne) => ligne.produit.id === produit.id);
   if (!ligneExistante) {
     return [...panier, { produit, quantite: 1 }];
-  }
-
-  if (ligneExistante.quantite >= produit.stock) {
-    return panier;
   }
 
   return panier.map((ligne) =>
@@ -40,4 +36,12 @@ export function totalPanier(panier: LignePanier[]): number {
     (total, ligne) => total + ligne.produit.prix * ligne.quantite,
     0,
   );
+}
+
+export function quantiteDans(
+  panier: LignePanier[],
+  idProduit: number,
+): number {
+  const ligne = panier.find((ligne) => ligne.produit.id === idProduit);
+  return ligne?.quantite ?? 0;
 }
